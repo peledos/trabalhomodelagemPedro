@@ -1,0 +1,219 @@
+/* =========================
+   VARIÁVEIS CSS
+========================= */
+:root {
+  --primary-color: #1e90ff; /* Azul padrão */
+  --primary-gradient: linear-gradient(135deg, #1e90ff, #00bfff); /* Azul degradê */
+  --secondary-color: #666; /* Cinza médio */
+  --background-color: #f0f4fa; /* Fundo mais suave */
+  --card-background: #ffffff; /* Branco puro */
+  --border-color: #e0e0e0; /* Cinza claro */
+  --text-color: #222; /* Texto escuro */
+  --font-family: 'Poppins', sans-serif;
+  --transition-speed: 0.3s;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================
+   RESET E BASE
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  padding: 20px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =========================
+   CONTAINER PRINCIPAL
+========================= */
+.container {
+  width: 100%;
+  max-width: 1000px;
+  background: var(--card-background);
+  padding: 40px;
+  border-radius: 14px;
+  box-shadow: var(--box-shadow);
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(30, 144, 255, 0.25);
+}
+
+.container h1 {
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  color: var(--primary-color);
+}
+
+/* =========================
+   LINKS EM CARTÕES
+========================= */
+.links-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  justify-items: center;
+}
+
+.links {
+  background: var(--card-background);
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: var(--box-shadow);
+  text-align: center;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.links:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(30, 144, 255, 0.25);
+}
+
+.links a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.15rem;
+  transition: color var(--transition-speed);
+}
+
+.links a:hover {
+  color: #0056b3;
+}
+
+/* =========================
+   CARD FIXO (AUTOR)
+========================= */
+.container2 {
+  width: 280px;
+  padding: 22px;
+  background: var(--primary-gradient);
+  border-radius: 14px;
+  box-shadow: var(--box-shadow);
+  color: #fff;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  text-align: center;
+}
+
+.container2 h1, .container2 h2 {
+  margin-bottom: 15px;
+}
+
+.author-description {
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+}
+
+.social-links a {
+  margin: 0 10px;
+}
+
+.social-links img {
+  width: 30px;
+  height: 30px;
+  margin-top: 10px;
+  transition: transform var(--transition-speed), opacity var(--transition-speed);
+}
+
+.social-links img:hover {
+  opacity: 0.8;
+  transform: scale(1.1);
+}
+
+/* =========================
+   TABELAS RESPONSIVAS
+========================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-background);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--box-shadow);
+
+  display: block;          /* Faz a tabela se comportar como bloco */
+  overflow-x: auto;        /* Scroll horizontal quando necessário */
+  white-space: nowrap;     /* Impede quebra de célula */
+}
+
+table th, table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+table th {
+  background: var(--primary-gradient);
+  color: white;
+  font-weight: 600;
+}
+
+table tr:nth-child(even) {
+  background-color: #f0f4fa;
+}
+
+table tr:hover {
+  background-color: #e6f0ff;
+  transition: 0.2s ease;
+}
+
+/* =========================
+   RODAPÉ
+========================= */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--card-background);
+  color: var(--secondary-color);
+  text-align: center;
+  padding: 14px 0;
+  font-size: 14px;
+  border-top: 1px solid var(--border-color);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
+  
+  .container {
+    padding: 25px;
+  }
+
+  .container h1 {
+    font-size: 1.6rem;
+  }
+
+  .links a {
+    font-size: 1rem;
+  }
+
+  .container2 {
+    position: static;
+    margin-top: 20px;
+    width: 100%;
+  }
+}
